@@ -9,6 +9,9 @@
   --accent: light-dark(#0a6a5f, #6cd0c0);
   --on-accent: light-dark(#ffffff, #10201d);
   --radius: 10px;
+  --thumb: light-dark(#c3cad1, #444c54);
+  --gutter: 16px;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23808a94' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E");
 }
 
 *,
@@ -86,7 +89,6 @@ h1 {
 
 button,
 select {
-  width: 100%;
   min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--line);
@@ -97,7 +99,6 @@ select {
 }
 
 button {
-  width: auto;
   padding-inline: 18px;
   font-weight: 600;
   cursor: pointer;
@@ -126,8 +127,111 @@ button[aria-disabled='true'] {
   top: 8px;
 }
 
+/* Header */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 32px;
+  padding: 12px 0;
+}
+
+.site-name {
+  padding: 10px 0;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  max-width: calc(100% + 6px);
+  margin-left: -6px;
+  /* Long choices scroll sideways on phones instead of wrapping. */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.menu select {
+  flex: none;
+  appearance: none;
+  padding: 8px 20px 8px 6px;
+  border: 0;
+  background: var(--chevron) no-repeat right 5px center / 10px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  cursor: pointer;
+  /* As wide as the chosen option, where supported. */
+  field-sizing: content;
+}
+
+.menu select:hover,
+.menu select:has(option:not([value='']):checked) {
+  color: var(--text);
+}
+
+.menu select:has(option:not([value='']):checked) {
+  font-weight: 600;
+}
+
+.menu select:focus-visible {
+  outline-offset: -3px;
+}
+
+.menu option {
+  background: var(--page);
+  color: var(--text);
+  font-weight: 400;
+}
+
+/* Browsers that can style the open list get one that matches the site. */
+@supports (appearance: base-select) {
+  .menu select,
+  .menu select::picker(select) {
+    appearance: base-select;
+  }
+
+  .menu select {
+    align-items: center;
+  }
+
+  .menu select::picker-icon {
+    display: none;
+  }
+
+  .menu select::picker(select) {
+    margin-top: 4px;
+    padding: 6px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--page);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  }
+
+  .menu option {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: none;
+  }
+
+  .menu option:hover,
+  .menu option:focus-visible {
+    outline: none;
+    background: var(--stage);
+  }
+
+  .menu option:checked {
+    font-weight: 600;
+  }
+
+  .menu option::checkmark {
+    color: var(--accent);
+  }
+}
+
 main {
-  padding: 32px 0 64px;
+  padding: 16px 0 64px;
 }
 
 .site-footer {
@@ -145,14 +249,6 @@ main {
   margin-left: 20px;
 }
 
-/* Home */
-
-.filters {
-  display: grid;
-  gap: 12px;
-  margin: 32px 0;
-}
-
 #status:not(.visually-hidden) {
   color: var(--muted);
 }
@@ -162,7 +258,7 @@ main {
 .flows {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 56px;
+  gap: 28px;
 }
 
 .flows + button {
@@ -175,11 +271,11 @@ main {
  */
 .strip {
   --edge: calc(50vw - 50%);
-  --screen-height: clamp(380px, 62vh, 560px);
+  --screen-height: clamp(240px, 38vh, 340px);
   display: flex;
-  gap: 16px;
+  gap: 12px;
   margin-inline: calc(-1 * var(--edge));
-  padding: 6px var(--edge) 14px;
+  padding: 6px var(--edge) 12px;
   overflow-x: auto;
   scroll-padding-inline: var(--edge);
 }
@@ -189,8 +285,10 @@ main {
 }
 
 .stage {
-  display: block;
-  padding: 24px 40px;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 20px 28px;
   border-radius: var(--radius);
   background: var(--stage);
 }
@@ -202,34 +300,88 @@ main {
 }
 
 .strip.wide .stage {
-  padding: 24px;
+  padding: 20px;
 }
 
 .strip.wide img {
-  width: min(76vw, 720px);
   height: auto;
+  max-width: 76vw;
   max-height: var(--screen-height);
-  object-fit: contain;
 }
 
-.flow-app,
-.flow-meta {
+.info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: clamp(180px, 24vw, 260px);
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--stage);
   color: var(--muted);
 }
 
-.flow-title {
+.info h2 {
+  color: var(--text);
   font-size: 1.25rem;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
-.flow-title a {
+.info a {
   color: inherit;
   text-decoration: none;
 }
 
-.flow-title a:hover {
+/* The whole panel is clickable. */
+.info a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.info:hover a {
   color: var(--accent);
-  text-decoration: underline;
+}
+
+.info a:focus-visible {
+  outline: none;
+}
+
+.info a:focus-visible::after {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.info-meta {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 0.875rem;
+}
+
+/* A slim, rounded scrollbar that starts and ends in line with the content. */
+.strip::-webkit-scrollbar {
+  height: 12px;
+}
+
+.strip::-webkit-scrollbar-track {
+  margin-inline: var(--gutter);
+}
+
+.strip::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 6px;
+  background: var(--thumb) content-box;
+}
+
+.strip:hover::-webkit-scrollbar-thumb {
+  background-color: var(--muted);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .strip {
+    scrollbar-width: thin;
+    scrollbar-color: var(--thumb) transparent;
+  }
 }
 
 /* App and flow pages */
@@ -286,8 +438,14 @@ p.meta {
   color: var(--muted);
 }
 
+/* The flow page has one row, so its screens can be larger. */
 .screens {
+  --screen-height: clamp(380px, 62vh, 560px);
   margin-top: 32px;
+}
+
+.screens .stage {
+  height: auto;
 }
 
 .screens .stage {
@@ -357,12 +515,19 @@ p.meta {
 }
 
 @media (min-width: 720px) {
+  :root {
+    --gutter: calc(max(0px, (100vw - 1280px) / 2) + 32px);
+  }
+
   body {
     padding: 0 32px;
   }
 
-  .filters {
-    grid-template-columns: 2fr 1fr 1fr;
-    max-width: 800px;
+  .menu {
+    gap: 0 12px;
+  }
+
+  .menu select {
+    font-size: 0.9375rem;
   }
 }

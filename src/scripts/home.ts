@@ -19,10 +19,11 @@ function row(entry: IndexEntry): Node {
   const node = template.content.cloneNode(true) as DocumentFragment;
   const part = <T extends Element>(name: string) => node.querySelector<T>(`[data-part="${name}"]`)!;
 
-  const strip = part('screens');
+  const strip = part('strip');
   strip.classList.toggle('wide', entry.platform === 'web');
-  const blank = strip.firstElementChild!;
+  const blank = part('screen');
   strip.replaceChildren(
+    strip.firstElementChild!,
     ...entry.screens.map((screen, i) => {
       const item = blank.cloneNode(true) as Element;
       item.querySelector('a')!.href = `${base}${entry.url}#screen-${i + 1}`;

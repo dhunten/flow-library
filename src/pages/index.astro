@@ -1,34 +1,12 @@
 ---
-import { buildIndex } from '../../lib/index-builder.ts';
-import { label } from '../../lib/labels.ts';
 import { PAGE_SIZE } from '../scripts/filter.ts';
 import FlowRow from '../components/FlowRow.astro';
 import Base from '../layouts/Base.astro';
-import { apps, project, withBase } from '../site.ts';
-
-const entries = buildIndex(apps);
-const used = (key: 'category' | 'platform' | 'flowType') => [...new Set(entries.map((entry) => entry[key]))].sort();
-const filters = [
-  { name: 'category', label: 'Category', all: 'All categories', values: used('category') },
-  { name: 'platform', label: 'Platform', all: 'All platforms', values: used('platform') },
-  { name: 'type', label: 'Flow type', all: 'All flow types', values: used('flowType') },
-];
+import { entries, project } from '../site.ts';
 ---
 
 <Base>
-  <h1>{project.description}</h1>
-  <form id="filters" class="filters" data-index={withBase('flows.json')} data-base={withBase()}>
-    {
-      filters.map((filter) => (
-        <select name={filter.name} aria-label={filter.label} autocomplete="off">
-          <option value="">{filter.all}</option>
-          {filter.values.map((value) => (
-            <option value={value}>{label(value)}</option>
-          ))}
-        </select>
-      ))
-    }
-  </form>
+  <h1 class="visually-hidden">{project.description}</h1>
   <noscript><p>Filters need JavaScript. The newest flows are listed below.</p></noscript>
   <p id="status" class="visually-hidden" role="status"></p>
   <ul id="results" class="flows">

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
 import { project } from '../site.ts';
 
 interface Props {
@@ -21,6 +22,7 @@ const { title, description = project.description } = Astro.props;
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <SiteHeader />
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="site-footer">
       <p>Screenshots belong to their respective owners and are shown for reference.</p>

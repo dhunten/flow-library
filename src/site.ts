@@ -1,7 +1,8 @@
-import { loadLibrary } from '../lib/index-builder.ts';
+import { buildIndex, loadLibrary } from '../lib/index-builder.ts';
 import config from '../project.config.json';
 
 export const apps = loadLibrary(process.cwd());
+export const entries = buildIndex(apps);
 
 const { GITHUB_SERVER_URL, GITHUB_REPOSITORY } = process.env;
 export const project = {

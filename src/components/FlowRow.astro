@@ -14,11 +14,18 @@ const { entry, hideApp = false } = Astro.props;
 const screens = entry?.screens ?? [undefined];
 ---
 
-<li class="flow">
-  <ol data-part="screens" class:list={['strip', { wide: entry?.platform === 'web' }]}>
+<li>
+  <ul data-part="strip" class:list={['strip', { wide: entry?.platform === 'web' }]}>
+    <li class="info">
+      {!hideApp && <p data-part="app">{entry?.app}</p>}
+      <h2><a data-part="link" href={entry && withBase(entry.url)}>{entry?.title}</a></h2>
+      <p class="info-meta" data-part="meta">
+        {entry && [label(entry.platform), screenCountLabel(entry.screens.length), monthLabel(entry.capturedAt)].join(', ')}
+      </p>
+    </li>
     {
       screens.map((screen, i) => (
-        <li>
+        <li data-part="screen">
           <a class="stage" href={entry && `${withBase(entry.url)}#screen-${i + 1}`}>
             <img
               src={screen && withBase(screen.src)}
@@ -32,10 +39,5 @@ const screens = entry?.screens ?? [undefined];
         </li>
       ))
     }
-  </ol>
-  {!hideApp && <p class="flow-app" data-part="app">{entry?.app}</p>}
-  <h2 class="flow-title"><a data-part="link" href={entry && withBase(entry.url)}>{entry?.title}</a></h2>
-  <p class="flow-meta" data-part="meta">
-    {entry && [label(entry.platform), screenCountLabel(entry.screens.length), monthLabel(entry.capturedAt)].join(', ')}
-  </p>
+  </ul>
 </li>
