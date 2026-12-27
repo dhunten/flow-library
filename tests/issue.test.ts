@@ -14,6 +14,7 @@ const body = (changes: Partial<Record<keyof typeof LABELS, string>> = {}) => {
     appName: 'My App',
     category: 'finance',
     website: 'https://example.com',
+    icon: `![icon](${asset(9)})`,
     title: 'Sign up',
     flowType: 'sign-up',
     platform: 'ios',
@@ -38,7 +39,9 @@ const failure = (changes: Parameters<typeof body>[0]) => {
 
 describe('parseIssue', () => {
   it('reads both image styles, captions and optional fields', () => {
-    const { app, flow, screens } = parseIssue(body(), 'octocat');
+    const { app, iconUrl, flow, screens } = parseIssue(body(), 'octocat');
+    expect(iconUrl).toBe(asset(9));
+    expect(parseIssue(body({ icon: '_No response_' }), 'octocat').iconUrl).toBeUndefined();
     expect(app).toEqual({ name: 'My App', category: 'finance', website: 'https://example.com' });
     expect(flow).toEqual({ title: 'Sign up', flowType: 'sign-up', platform: 'ios', capturedAt: '2026-01-15', contributor: 'octocat', tags: ['email', 'dark-mode'] });
     expect(screens).toEqual([
@@ -51,6 +54,8 @@ describe('parseIssue', () => {
     [{ screenshots: '![a](https://evil.example/a.png)', captions: 'a | b' }, 'Screenshot 1 is not an uploaded image'],
     [{ screenshots: `![a](${asset(1)}/../../../x)`, captions: 'a | b' }, 'Screenshot 1 is not an uploaded image'],
     [{ screenshots: `![a](https://github.com@evil.example/user-attachments)`, captions: 'a | b' }, 'not an uploaded image'],
+    [{ icon: '![a](https://evil.example/a.png)' }, '"App icon" box must contain exactly one uploaded image'],
+    [{ icon: 'see website' }, '"App icon" box must contain exactly one'],
     [{ screenshots: 'see attached' }, 'No screenshots found'],
     [{ captions: 'Welcome | Welcome screen' }, '2 screenshots but 1 caption lines'],
     [{ captions: 'Welcome\nEmail | Form' }, 'Caption line 1 ("Welcome") must be written as'],
@@ -76,7 +81,7 @@ describe('submission passed to the publish job', () => {
   it('accepts one flow', async () => {
     const { flowDir, files } = readSubmission(await library({ 'result.json': { ok: true } }));
     expect(flowDir).toBe(FLOW);
-    expect(files).toHaveLength(4);
+    expect(files).toHaveLength(5);
   });
 
   it.each(['.github/workflows/x.yml', 'package.json', 'apps/my-app/x.sh', `${FLOW}/a/b.webp`, `${FLOW}/x.js`, 'apps/other/app.json', 'apps/my-app/b-ios-2026-01/flow.json'])(

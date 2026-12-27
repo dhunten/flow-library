@@ -16,6 +16,8 @@ export class SubmissionError extends Error {
 
 export interface NewFlow {
   app: Omit<App, 'slug'>;
+  /** Needed for an app that is not in the library yet. */
+  icon?: Buffer;
   flow: Omit<Flow, 'screens'>;
   images: { data: Buffer; caption: string; alt: string }[];
 }
@@ -31,7 +33,7 @@ export function readExistingApp(root: string, appName: string): App | undefined 
 
 /**
  * Turn flow details and raw images into the files for a new flow folder.
- * An app that is already in the library keeps its app.json.
+ * An app that is already in the library keeps its app.json and icon.
  */
 export async function createFlow(root: string, input: NewFlow): Promise<NewFiles> {
   const existing = readExistingApp(root, input.app.name);
@@ -46,6 +48,7 @@ export async function createFlow(root: string, input: NewFlow): Promise<NewFiles
   const problems: string[] = [];
   if (!app.slug) problems.push('The app name needs at least one letter from a to z or a number, because it is used as the folder name.');
   if (!flowSlug) problems.push('The flow title needs at least one letter from a to z or a number, because it is used as the folder name.');
+  if (!existing && !input.icon) problems.push('An app icon is needed, because this app is not in the library yet.');
   if (input.images.length > MAX_SCREENS) problems.push(`A flow can have at most ${MAX_SCREENS} screens.`);
 
   const flow: Flow = {
@@ -66,7 +69,14 @@ export async function createFlow(root: string, input: NewFlow): Promise<NewFiles
   }
 
   const files: NewFiles = new Map();
-  if (!existing) files.set(`apps/${app.slug}/app.json`, toJson(app));
+  if (!existing && input.icon) {
+    files.set(`apps/${app.slug}/app.json`, toJson(app));
+    try {
+      files.set(`apps/${app.slug}/icon.webp`, await toIcon(input.icon));
+    } catch (error) {
+      problems.push(`App icon: ${(error as Error).message}`);
+    }
+  }
   files.set(`${dir}/flow.json`, toJson(flow));
   for (const [i, image] of input.images.entries()) {
     try {
@@ -101,6 +111,20 @@ export function isSupportedImage(data: Buffer): boolean {
     head.startsWith('\xff\xd8\xff') ||
     (head.startsWith('RIFF') && head.endsWith('WEBP'))
   );
+}
+
+/** Make a 256 px square icon, cropping the longer side. */
+export async function toIcon(data: Buffer): Promise<Buffer> {
+  if (!isSupportedImage(data)) throw new Error('not a PNG, JPEG or WebP image');
+  return sharp(data, { limitInputPixels: 50_000_000 })
+    .autoOrient()
+    .resize(256, 256, { fit: 'cover' })
+    .toColourspace('srgb')
+    .webp({ quality: 90 })
+    .toBuffer()
+    .catch(() => {
+      throw new Error('the image is damaged or larger than 50 megapixels');
+    });
 }
 
 /** Convert to WebP under the size limit. sharp drops all metadata by default. */

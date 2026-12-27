@@ -48,6 +48,11 @@ body:
       placeholder: https://example.com
     validations:
       required: true
+  - type: textarea
+    id: icon
+    attributes:
+      label: App icon
+      description: Drag in one square image of the app icon. PNG, JPEG or WebP. Leave this empty if the app is already in the library.
   - type: input
     id: title
     attributes:

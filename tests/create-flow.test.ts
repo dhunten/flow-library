@@ -12,6 +12,7 @@ const input = async (changes: Partial<NewFlow> = {}): Promise<NewFlow> => {
   const { screens: _screens, ...flow } = validFlow();
   return {
     app: { ...validApp(), name: 'New App' },
+    icon: await png(300, 200),
     flow: { ...flow, platform: 'ios', title: 'Log in: "quick"' },
     images: [{ data: await jpegWithExif(), caption: 'Log in', alt: 'Form' }, { data: await png(), caption: '登録', alt: 'Done' }],
     ...changes,
@@ -21,7 +22,9 @@ const input = async (changes: Partial<NewFlow> = {}): Promise<NewFlow> => {
 describe('createFlow', () => {
   it('creates files that pass validation, for a new and an existing app', async () => {
     const root = await library();
-    writeFiles(root, await createFlow(root, await input()));
+    const first = await createFlow(root, await input());
+    writeFiles(root, first);
+    expect(readWebp(first.get('apps/new-app/icon.webp')!)).toEqual({ width: 256, height: 256, metadata: [] });
     const second = await createFlow(root, await input({ app: { ...validApp() } }));
     writeFiles(root, second);
     expect(validateLibrary(root)).toEqual([]);
@@ -34,6 +37,8 @@ describe('createFlow', () => {
 
   it('explains bad input and refuses to overwrite', async () => {
     const root = await library();
+    await expect(createFlow(root, await input({ icon: undefined }))).rejects.toThrow('An app icon is needed');
+    await expect(createFlow(root, await input({ icon: Buffer.from('<svg/>') }))).rejects.toThrow('App icon: not a PNG');
     await expect(createFlow(root, await input({ app: { ...validApp(), name: '!!!' } }))).rejects.toThrow('app name needs at least one letter');
     await expect(createFlow(root, await input({ images: [{ data: Buffer.from('<svg/>'), caption: 'a', alt: 'b' }] }))).rejects.toThrow('Screenshot 1: not a PNG, JPEG or WebP');
     writeFiles(root, await createFlow(root, await input()));
@@ -77,6 +82,6 @@ describe('npm run add-flow', () => {
   it('lists missing options when it cannot ask', () => {
     const result = run(tempDir(), ['--app', 'X']);
     expect(result.status).toBe(1);
-    expect(result.stderr).toContain('Missing --images, --category, --website, --title');
+    expect(result.stderr).toContain('Missing --images, --category, --website, --icon, --title');
   });
 });

@@ -17,6 +17,7 @@ const screens = entry?.screens ?? [undefined];
 <li>
   <ul data-part="strip" class="strip">
     <li class="info">
+      {!hideApp && <img class="icon" data-part="icon" src={entry && withBase(entry.icon)} width="256" height="256" alt="" loading="lazy" />}
       {!hideApp && <p data-part="app">{entry?.app}</p>}
       <h2><a data-part="link" href={entry && withBase(entry.url)}>{entry?.title}</a></h2>
       <p class="info-meta" data-part="meta">

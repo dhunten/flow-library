@@ -8,6 +8,7 @@ const SCREEN = [{ file: '01-cart.webp', caption: 'Café cart', alt: 'Cart' }];
 const twoApps = async () =>
   library({
     'apps/shop/app.json': { ...validApp(), name: 'A Shop', slug: 'shop', category: 'shopping' },
+    'apps/shop/icon.webp': await webp(256, 256),
     'apps/shop/pay-android-2026-03/flow.json': { ...validFlow(), title: 'Pay', flowType: 'checkout', platform: 'android', capturedAt: '2026-03-01', tags: ['dark-mode'], screens: SCREEN },
     'apps/shop/pay-android-2026-03/01-cart.webp': await webp(160, 90),
     'apps/shop/pay-android-2025-12/flow.json': { ...validFlow(), title: 'Pay (old)', flowType: 'checkout', platform: 'android', capturedAt: '2025-12-31', screens: SCREEN },
@@ -27,6 +28,7 @@ describe('index builder', () => {
       url: 'apps/shop/pay-android-2026-03/',
       title: 'Pay',
       app: 'A Shop',
+      icon: 'media/shop/icon.webp',
       category: 'shopping',
       flowType: 'checkout',
       platform: 'android',

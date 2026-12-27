@@ -30,14 +30,15 @@ writeFileSync(join(out, RESULT_FILE), JSON.stringify(result));
 
 async function convert(outDir: string, issue: { body: string | null; user: { login: string } }): Promise<void> {
   const root = process.cwd();
-  const { app, flow, screens } = parseIssue(issue.body ?? '', issue.user.login);
+  const { app, iconUrl, flow, screens } = parseIssue(issue.body ?? '', issue.user.login);
   if (screens.length > MAX_SCREENS) throw new SubmissionError([`A flow can have at most ${MAX_SCREENS} screens.`]);
 
   const images = [];
   for (const [i, { url, caption, alt }] of screens.entries()) {
-    images.push({ data: await download(url, i + 1), caption, alt });
+    images.push({ data: await download(url, `Screenshot ${i + 1}`), caption, alt });
   }
-  const files = await createFlow(root, { app, flow, images });
+  const icon = iconUrl ? await download(iconUrl, 'App icon') : undefined;
+  const files = await createFlow(root, { app, ...(icon && { icon }), flow, images });
 
   // Check the result against the whole library with the same rules as a PR.
   writeFiles(root, files);
@@ -46,16 +47,16 @@ async function convert(outDir: string, issue: { body: string | null; user: { log
   writeFiles(outDir, files);
 }
 
-async function download(url: string, number: number): Promise<Buffer> {
+async function download(url: string, what: string): Promise<Buffer> {
   const response = await fetch(url, { signal: AbortSignal.timeout(60_000) }).catch(() => undefined);
   if (!response?.ok || !response.body) {
-    throw new SubmissionError([`Screenshot ${number} could not be downloaded. Upload it again.`]);
+    throw new SubmissionError([`${what} could not be downloaded. Upload it again.`]);
   }
   const chunks: Uint8Array[] = [];
   let size = 0;
   for await (const chunk of response.body) {
     size += chunk.length;
-    if (size > MAX_DOWNLOAD_BYTES) throw new SubmissionError([`Screenshot ${number} is larger than 10 MB.`]);
+    if (size > MAX_DOWNLOAD_BYTES) throw new SubmissionError([`${what} is larger than 10 MB.`]);
     chunks.push(chunk);
   }
   return Buffer.concat(chunks);

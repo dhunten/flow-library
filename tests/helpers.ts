@@ -57,6 +57,7 @@ export function writeTree(tree: Tree): string {
 export async function library(overrides: Tree = {}): Promise<string> {
   return writeTree({
     'apps/my-app/app.json': validApp(),
+    'apps/my-app/icon.webp': await webp(256, 256),
     [`${FLOW}/flow.json`]: validFlow(),
     [`${FLOW}/01-welcome.webp`]: await webp(),
     [`${FLOW}/02-email.webp`]: await webp(),

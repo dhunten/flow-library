@@ -11,7 +11,7 @@ interface SampleScreen { caption: string; alt: string; parts: Part[] }
 interface SampleFlow {
   title: string; flowType: string; platform: Platform; appVersion?: string; capturedAt: string; tags: string[]; screens: SampleScreen[];
 }
-interface SampleApp { name: string; category: string; website: string; color: string; tint: string; flows: SampleFlow[] }
+interface SampleApp { name: string; category: string; website: string; color: string; tint: string; glyph: string; flows: SampleFlow[] }
 
 const samples: SampleApp[] = [
   {
@@ -20,6 +20,7 @@ const samples: SampleApp[] = [
     website: 'https://example.com/sprout',
     color: '#1f6f4a',
     tint: '#d9ecdf',
+    glyph: 'M128 196V118M128 150c-48 0-54-38-54-54c38 0 54 20 54 54c0-48 28-68 60-68c0 44-24 68-60 68',
     flows: [
       {
         title: 'Sign up with email',
@@ -56,6 +57,7 @@ const samples: SampleApp[] = [
     website: 'https://example.com/parcel',
     color: '#5a3fb0',
     tint: '#e4def6',
+    glyph: 'M64 96l64-32l64 32v68l-64 32l-64-32zM64 96l64 32l64-32M128 128v68',
     flows: [
       {
         title: 'Guest checkout',
@@ -129,7 +131,11 @@ function draw(app: SampleApp, screen: SampleScreen): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#fafbfc"/>${chrome}${shapes.join('')}</svg>`;
 }
 
+const drawIcon = (app: SampleApp) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="${app.color}"/><path d="${app.glyph}" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+
 for (const app of samples) {
+  const icon = await sharp(Buffer.from(drawIcon(app))).png().toBuffer();
   rmSync(`apps/${app.name.toLowerCase().replace(' ', '-')}`, { recursive: true, force: true });
   for (const { screens, ...flow } of app.flows) {
     const images = await Promise.all(
@@ -139,6 +145,6 @@ for (const app of samples) {
         data: await sharp(Buffer.from(draw(app, screen))).png().toBuffer(),
       })),
     );
-    writeFiles(process.cwd(), await createFlow(process.cwd(), { app, flow: { ...flow, contributor: 'octocat' }, images }));
+    writeFiles(process.cwd(), await createFlow(process.cwd(), { app, icon, flow: { ...flow, contributor: 'octocat' }, images }));
   }
 }

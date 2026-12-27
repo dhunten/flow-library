@@ -1,5 +1,5 @@
 ---
-import { buildIndex, type LibraryApp } from '../../../../lib/index-builder.ts';
+import { buildIndex, iconPath, type LibraryApp } from '../../../../lib/index-builder.ts';
 import { label } from '../../../../lib/labels.ts';
 import FlowRow from '../../../components/FlowRow.astro';
 import Base from '../../../layouts/Base.astro';
@@ -15,7 +15,10 @@ const { app } = Astro.props;
 
 <Base title={app.name} description={`Screenshots and user flows from ${app.name}.`}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href={withBase()}>All flows</a></nav>
-  <h1>{app.name}</h1>
+  <div class="title">
+    <img class="icon" src={withBase(iconPath(app))} width="256" height="256" alt="" />
+    <h1>{app.name}</h1>
+  </div>
   <p class="meta">
     {label(app.category)}
     <a href={app.website} rel="noopener nofollow ugc">{new URL(app.website).host}</a>

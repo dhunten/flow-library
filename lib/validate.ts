@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { FLOW_DIR_RE, MAX_IMAGE_BYTES, SCREEN_FILE_RE, SLUG_RE } from './paths.ts';
 import { checkApp, checkFlow } from './schemas.ts';
 import type { App, Flow } from './types.ts';
-import { readWebp } from './webp.ts';
+import { readWebp, type WebpInfo } from './webp.ts';
 
 export interface Problem {
   /** Path relative to the project root, with forward slashes. */
@@ -72,12 +72,25 @@ function validateApp(root: string, slug: string, report: Report): void {
     }
   }
 
+  const iconPath = `${dir}/icon.webp`;
+  const icon = entries.find((e) => e.name === 'icon.webp');
+  if (!icon) {
+    report(iconPath, 'required file is missing; add the app icon as a square WebP image');
+  } else if (!icon.isFile()) {
+    report(iconPath, 'must be a regular file');
+  } else {
+    const info = checkImage(join(root, iconPath), iconPath, report);
+    if (info && (info.width !== info.height || info.width < 128 || info.width > 512)) {
+      report(iconPath, `icon is ${info.width} x ${info.height} px; it must be square and between 128 and 512 px`);
+    }
+  }
+
   let flows = 0;
   for (const entry of entries) {
-    if (entry.name === 'app.json') continue;
+    if (entry.name === 'app.json' || entry.name === 'icon.webp') continue;
     const path = `${dir}/${entry.name}`;
     if (!entry.isDirectory()) {
-      report(path, 'unexpected file; an app folder may only contain app.json and flow folders');
+      report(path, 'unexpected file; an app folder may only contain app.json, icon.webp and flow folders');
       continue;
     }
     flows += 1;
@@ -158,18 +171,21 @@ function checkScreens(flow: Flow, flowPath: string, report: Report): void {
   });
 }
 
-function checkImage(absolutePath: string, path: string, report: Report): void {
+function checkImage(absolutePath: string, path: string, report: Report): WebpInfo | undefined {
   const { size } = statSync(absolutePath);
   if (size > MAX_IMAGE_BYTES) {
     report(path, `image is ${Math.ceil(size / 1024)} KB; the limit is ${MAX_IMAGE_BYTES / 1024} KB`);
-    return;
+    return undefined;
   }
   try {
-    const { metadata } = readWebp(readFileSync(absolutePath));
+    const info = readWebp(readFileSync(absolutePath));
+    const { metadata } = info;
     if (metadata.length > 0) {
       report(path, `contains ${metadata.join(' and ')} metadata, which can reveal personal data such as location; strip it (npm run add-flow does this for you)`);
     }
+    return info;
   } catch (error) {
     report(path, (error as Error).message);
+    return undefined;
   }
 }

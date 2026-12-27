@@ -64,6 +64,7 @@ These were not specified, so sensible values were chosen:
 - **Name:** "Flow Library" is a working name. In GitHub Actions the repository address comes from the repository itself, so forks link to themselves.
 - **Categories and flow types:** fixed lists in `schemas/`. If you change one, change the issue form too. A test compares them.
 - **Platforms:** iOS and Android apps only, no websites.
+- **Icons:** every app needs a square `icon.webp`. The form and `add-flow` crop and resize it to 256 px. An icon already in the library is kept.
 - **Dates:** `capturedAt` is a full date, `YYYY-MM-DD`. "Newest" means most recently captured.
 - **Contributor:** a GitHub username, linked to the profile.
 - **Tags:** required but may be empty, up to 10.
@@ -79,4 +80,4 @@ These were not specified, so sensible values were chosen:
 
 ## License
 
-The code is under the [MIT license](LICENSE). Screenshots belong to their respective owners and are not covered by it. The two sample apps are fictional, and their images are generated placeholders.
+The code is under the [MIT license](LICENSE). Screenshots and app icons belong to their respective owners and are not covered by it. The two sample apps are fictional, and their images are generated placeholders.

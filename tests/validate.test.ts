@@ -16,6 +16,10 @@ describe('validateLibrary', () => {
 
   const cases: [string, () => Tree | Promise<Tree>, string][] = [
     ['missing app.json', () => ({ 'apps/my-app/app.json': undefined }), 'apps/my-app/app.json: required file is missing'],
+    ['missing icon', () => ({ 'apps/my-app/icon.webp': undefined }), 'apps/my-app/icon.webp: required file is missing'],
+    ['icon that is not square', async () => ({ 'apps/my-app/icon.webp': await webp(256, 200) }), 'icon is 256 x 200 px; it must be square'],
+    ['tiny icon', async () => ({ 'apps/my-app/icon.webp': await webp(32, 32) }), 'between 128 and 512 px'],
+    ['icon metadata', async () => ({ 'apps/my-app/icon.webp': await webpWithExif() }), 'apps/my-app/icon.webp: contains EXIF'],
     ['missing flow.json', () => ({ [`${FLOW}/flow.json`]: undefined }), `${FLOW}/flow.json: required file is missing`],
     ['broken JSON', () => ({ [`${FLOW}/flow.json`]: '{ "title": ' }), `${FLOW}/flow.json: not valid JSON`],
     ['schema error', () => ({ 'apps/my-app/app.json': { ...validApp(), category: 'x' } }), 'apps/my-app/app.json: "category" is "x"'],

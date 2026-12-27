@@ -35,6 +35,7 @@ function row(entry: IndexEntry): Node {
     }),
   );
 
+  part<HTMLImageElement>('icon').src = base + entry.icon;
   part('app').textContent = entry.app;
   const link = part<HTMLAnchorElement>('link');
   link.href = base + entry.url;

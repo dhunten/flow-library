@@ -1,5 +1,5 @@
 ---
-import { type LibraryFlow, mediaPath } from '../../../../lib/index-builder.ts';
+import { iconPath, type LibraryFlow, mediaPath } from '../../../../lib/index-builder.ts';
 import { label, monthLabel, screenCountLabel } from '../../../../lib/labels.ts';
 import Base from '../../../layouts/Base.astro';
 import { apps, withBase } from '../../../site.ts';
@@ -24,7 +24,10 @@ const facts = [
     <a href={withBase()}>All flows</a>
     <a href={withBase(`apps/${flow.app.slug}/`)}>{flow.app.name}</a>
   </nav>
-  <h1>{flow.title}</h1>
+  <div class="title">
+    <img class="icon" src={withBase(iconPath(flow.app))} width="256" height="256" alt="" />
+    <h1>{flow.title}</h1>
+  </div>
   <ul class="meta">
     {facts.map((fact) => <li>{fact}</li>)}
     <li>Added by <a href={`https://github.com/${flow.contributor}`} rel="noopener nofollow ugc">{flow.contributor}</a></li>

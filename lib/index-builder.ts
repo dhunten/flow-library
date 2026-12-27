@@ -25,6 +25,7 @@ export interface IndexEntry {
   url: string;
   title: string;
   app: string;
+  icon: string;
   category: string;
   flowType: string;
   platform: Platform;
@@ -48,7 +49,7 @@ export function loadLibrary(root: string): LibraryApp[] {
       const appDir = join(root, 'apps', slug);
       const app: App = json(join(appDir, 'app.json'));
       const flows = readdirSync(appDir)
-        .filter((name) => name !== 'app.json')
+        .filter((name) => name !== 'app.json' && name !== 'icon.webp')
         .map((id): LibraryFlow => {
           const flow: Flow = json(join(appDir, id, 'flow.json'));
           const screens = flow.screens.map((screen) => {
@@ -64,6 +65,7 @@ export function loadLibrary(root: string): LibraryApp[] {
 }
 
 export const flowPath = (flow: LibraryFlow) => `apps/${flow.app.slug}/${flow.id}/`;
+export const iconPath = (app: App) => `media/${app.slug}/icon.webp`;
 export const mediaPath = (flow: LibraryFlow, file: string) => `media/${flow.app.slug}/${flow.id}/${file}`;
 
 /** Build the index the home page filters, newest flow first. */
@@ -75,6 +77,7 @@ export function buildIndex(apps: LibraryApp[]): IndexEntry[] {
       url: flowPath(flow),
       title: flow.title,
       app: flow.app.name,
+      icon: iconPath(flow.app),
       category: flow.app.category,
       flowType: flow.flowType,
       platform: flow.platform,

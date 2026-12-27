@@ -19,6 +19,7 @@ You are asked for anything you leave out.
   --app           app name
   --category      ${CATEGORIES.join(', ')}
   --website       https://...
+  --icon          image of the app icon, cropped to a square
   --title         flow title, like "Sign up with email"
   --type          ${FLOW_TYPES.join(', ')}
   --platform      ${PLATFORMS.join(', ')}
@@ -27,14 +28,14 @@ You are asked for anything you leave out.
   --app-version   optional
   --tags          optional, separated by commas
 
---category and --website are only needed for an app that is not in the library yet.`;
+--category, --website and --icon are only needed for an app that is not in the library yet.`;
 
 const string = { type: 'string' } as const;
 
 async function main(): Promise<void> {
   const { values } = parseArgs({
     options: {
-      images: string, app: string, category: string, website: string, title: string, type: string,
+      images: string, app: string, category: string, website: string, icon: string, title: string, type: string,
       platform: string, date: string, contributor: string, 'app-version': string, tags: string,
       help: { type: 'boolean', short: 'h' },
     },
@@ -60,6 +61,7 @@ async function main(): Promise<void> {
   if (existing) console.log(`Adding to ${existing.name}, which is already in the library.`);
   const category = existing?.category ?? (await ask('category', 'App category', CATEGORIES));
   const website = existing?.website ?? (await ask('website', 'App website (https://...)'));
+  const iconFile = existing ? '' : await ask('icon', 'Image of the app icon');
   const title = await ask('title', 'Flow title, like "Sign up with email"');
   const flowType = await ask('type', 'Flow type', FLOW_TYPES);
   const platform = await ask('platform', 'Platform', PLATFORMS);
@@ -69,10 +71,12 @@ async function main(): Promise<void> {
   if (missing.length > 0) throw new SubmissionError([`Missing ${missing.join(', ')}. Run with --help to see all options.`]);
 
   // npm changes the working directory; INIT_CWD is where the user ran it.
-  const dir = resolve(process.env.INIT_CWD ?? process.cwd(), folder);
+  const from = process.env.INIT_CWD ?? process.cwd();
+  const dir = resolve(from, folder);
   const names = readImageNames(dir);
   const files = await createFlow(process.cwd(), {
     app: { name, category, website },
+    ...(iconFile && { icon: readIcon(resolve(from, iconFile)) }),
     flow: {
       title,
       flowType,
@@ -94,6 +98,14 @@ async function main(): Promise<void> {
   console.log(`\nCreated ${files.size} files:`);
   for (const path of files.keys()) console.log(`  ${path}`);
   console.log(`\nNext:\n  1. Edit ${flowJson}: improve each caption and replace every TODO.\n  2. Check every image for personal data.\n  3. Run npm run validate`);
+}
+
+function readIcon(path: string): Buffer {
+  try {
+    return readFileSync(path);
+  } catch {
+    throw new SubmissionError([`Cannot read the icon ${path}`]);
+  }
 }
 
 function readImageNames(dir: string): string[] {

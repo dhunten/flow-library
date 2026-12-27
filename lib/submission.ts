@@ -32,7 +32,7 @@ export function readSubmission(dir: string): { flowDir: string; files: string[] 
   const appSlugs = new Set<string>();
   for (const file of files) {
     const [apps, slug = '', second = '', third, ...rest] = file.split('/');
-    const isApp = second === 'app.json' && third === undefined;
+    const isApp = (second === 'app.json' || second === 'icon.webp') && third === undefined;
     const isFlow =
       FLOW_DIR_RE.test(second) && third !== undefined && (third === 'flow.json' || SCREEN_FILE_RE.test(third));
     if (apps !== 'apps' || !SLUG_RE.test(slug) || rest.length > 0 || !(isApp || isFlow)) {
