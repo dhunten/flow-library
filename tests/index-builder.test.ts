@@ -31,11 +31,7 @@ describe('index builder', () => {
       flowType: 'checkout',
       platform: 'web',
       capturedAt: '2026-03-01',
-      screenCount: 1,
-      cover: 'media/shop/pay-web-2026-03/01-cart.webp',
-      coverWidth: 160,
-      coverHeight: 90,
-      text: 'a shop pay shopping checkout web dark mode cafe cart',
+      screens: [{ src: 'media/shop/pay-web-2026-03/01-cart.webp', width: 160, height: 90, alt: 'Cart' }],
     });
   });
 
@@ -44,13 +40,11 @@ describe('index builder', () => {
     expect(() => loadLibrary(root)).toThrow('02-email.webp: listed in flow.json');
   });
 
-  it('can be searched and filtered', async () => {
+  it('can be filtered', async () => {
     const entries = buildIndex(loadLibrary(await twoApps()));
     const titles = (filters: object) =>
-      filterEntries(entries, { q: '', category: '', platform: '', type: '', ...filters }).map((entry) => entry.title);
+      filterEntries(entries, { category: '', platform: '', type: '', ...filters }).map((entry) => entry.title);
     expect(titles({})).toHaveLength(3);
-    expect(titles({ q: '  CAFÉ shop ' })).toEqual(['Pay', 'Pay (old)']);
-    expect(titles({ q: 'dark-mode' })).toEqual(['Pay']);
     expect(titles({ platform: 'ios' })).toEqual(['Sign up']);
     expect(titles({ category: 'shopping', type: 'sign-up' })).toEqual([]);
   });

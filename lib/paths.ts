@@ -1,5 +1,5 @@
 // Naming rules, limits and text helpers. Imports nothing, because it also runs
-// in the browser and in the privileged "publish" job, which installs no packages.
+// in the privileged "publish" job, which installs no packages.
 export const MAX_IMAGE_BYTES = 200 * 1024;
 export const MAX_SCREENS = 99;
 
@@ -25,9 +25,4 @@ export function slugify(text: string, maxLength = 60): string {
 export function oneLine(text: string, maxLength = 300): string {
   const clean = text.replace(/[\p{Cc}\u2028\u2029\u202a-\u202e\u2066-\u2069]+/gu, ' ');
   return clean.length > maxLength ? `${clean.slice(0, maxLength)}...` : clean;
-}
-
-/** Fold case, accents and hyphens so searches match loosely. */
-export function normalizeText(text: string): string {
-  return text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replaceAll('-', ' ').toLowerCase();
 }

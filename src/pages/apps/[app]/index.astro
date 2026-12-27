@@ -1,7 +1,7 @@
 ---
 import { buildIndex, type LibraryApp } from '../../../../lib/index-builder.ts';
 import { label } from '../../../../lib/labels.ts';
-import FlowCard from '../../../components/FlowCard.astro';
+import FlowRow from '../../../components/FlowRow.astro';
 import Base from '../../../layouts/Base.astro';
 import { apps, withBase } from '../../../site.ts';
 
@@ -20,7 +20,7 @@ const { app } = Astro.props;
     {label(app.category)}
     <a href={app.website} rel="noopener nofollow ugc">{new URL(app.website).host}</a>
   </p>
-  <ul class="grid">
-    {buildIndex([app]).map((entry) => <FlowCard entry={entry} hideApp />)}
+  <ul class="flows">
+    {buildIndex([app]).map((entry) => <FlowRow entry={entry} hideApp />)}
   </ul>
 </Base>

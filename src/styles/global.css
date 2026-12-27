@@ -21,6 +21,19 @@
   display: none !important;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Strips are as wide as the window, including its scrollbar. */
+html {
+  overflow-x: clip;
+}
+
 body {
   margin: 0 auto;
   padding: 0 16px;
@@ -67,15 +80,11 @@ main:focus {
 }
 
 h1 {
-  max-width: 24ch;
-  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font: 700 clamp(1.875rem, 1.4rem + 2vw, 2.75rem) / 1.15 'Times New Roman', Times, serif;
   text-wrap: balance;
 }
 
 button,
-input,
 select {
   width: 100%;
   min-height: 44px;
@@ -117,26 +126,8 @@ button[aria-disabled='true'] {
   top: 8px;
 }
 
-.site-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 0;
-}
-
-.site-header a {
-  padding: 10px 0;
-}
-
-.site-name {
-  color: inherit;
-  font-weight: 700;
-  text-decoration: none;
-}
-
 main {
-  padding: 24px 0 64px;
+  padding: 32px 0 64px;
 }
 
 .site-footer {
@@ -158,90 +149,85 @@ main {
 
 .filters {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 32px;
+  margin: 32px 0;
 }
 
-.field-search,
-.field:last-child {
-  grid-column: 1 / -1;
-}
-
-.field label {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.count {
-  margin: 24px 0 16px;
+#status:not(.visually-hidden) {
   color: var(--muted);
 }
 
-.grid {
+/* Flows */
+
+.flows {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 32px 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;
 }
 
-.grid + button {
-  margin-top: 32px;
+.flows + button {
+  margin-top: 48px;
 }
 
-.card {
-  position: relative;
+/*
+ * One flow: every screen in a row that scrolls sideways. The strip spans the
+ * whole window, and its padding lines the first screen up with the text.
+ */
+.strip {
+  --edge: calc(50vw - 50%);
+  --screen-height: clamp(380px, 62vh, 560px);
+  display: flex;
+  gap: 16px;
+  margin-inline: calc(-1 * var(--edge));
+  padding: 6px var(--edge) 14px;
+  overflow-x: auto;
+  scroll-padding-inline: var(--edge);
+}
+
+.strip > li {
+  flex: none;
 }
 
 .stage {
-  aspect-ratio: 4 / 3;
-  margin-bottom: 12px;
-  padding: 20px;
+  display: block;
+  padding: 24px 40px;
   border-radius: var(--radius);
   background: var(--stage);
 }
 
 .stage img {
-  width: 100%;
-  height: 100%;
+  width: auto;
+  height: var(--screen-height);
+  max-width: none;
+}
+
+.strip.wide .stage {
+  padding: 24px;
+}
+
+.strip.wide img {
+  width: min(76vw, 720px);
+  height: auto;
+  max-height: var(--screen-height);
   object-fit: contain;
 }
 
-.card-app,
-.card-meta {
+.flow-app,
+.flow-meta {
   color: var(--muted);
-  font-size: 0.875rem;
 }
 
-.card-title {
-  font-size: 1.0625rem;
+.flow-title {
+  font-size: 1.25rem;
   line-height: 1.35;
 }
 
-.card-title a {
+.flow-title a {
   color: inherit;
   text-decoration: none;
 }
 
-/* The whole card is clickable, with one link for assistive technology. */
-.card-title a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius);
-}
-
-.card-title a:focus-visible {
-  outline: none;
-}
-
-.card-title a:focus-visible::after {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
-}
-
-.card:hover .card-title a {
+.flow-title a:hover {
   color: var(--accent);
   text-decoration: underline;
 }
@@ -301,32 +287,20 @@ p.meta {
 }
 
 .screens {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 16px;
   margin-top: 32px;
 }
 
-.screens.wide {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.screen {
-  display: block;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  overflow: hidden;
+.screens .stage {
   cursor: zoom-in;
-}
-
-.screen img {
-  width: 100%;
 }
 
 .screens p {
   display: flex;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 12px;
+  /* Long captions wrap instead of widening the screen. */
+  width: 0;
+  min-width: 100%;
   line-height: 1.35;
 }
 
@@ -388,20 +362,7 @@ p.meta {
   }
 
   .filters {
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-  }
-
-  .field-search,
-  .field:last-child {
-    grid-column: auto;
-  }
-
-  .screens {
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 32px 24px;
-  }
-
-  .screens.wide {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    grid-template-columns: 2fr 1fr 1fr;
+    max-width: 800px;
   }
 }

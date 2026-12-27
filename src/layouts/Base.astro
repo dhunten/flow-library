@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { project, withBase } from '../site.ts';
+import { project } from '../site.ts';
 
 interface Props {
   title?: string;
@@ -21,15 +21,11 @@ const { title, description = project.description } = Astro.props;
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="site-name" href={withBase()}>{project.name}</a>
-      <a href={`${project.repo}/blob/HEAD/CONTRIBUTING.md`}>Add a flow</a>
-    </header>
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="site-footer">
       <p>Screenshots belong to their respective owners and are shown for reference.</p>
       <p>
-        <a href={`${project.repo}/blob/HEAD/TAKEDOWN.md`}>Request a takedown</a>
+        <a href={`${project.repo}/blob/HEAD/CONTRIBUTING.md`}>Submit flow</a>
         <a href={project.repo}>Source on GitHub</a>
       </p>
     </footer>

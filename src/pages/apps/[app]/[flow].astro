@@ -37,11 +37,11 @@ const facts = [
     <span id="status" role="status"></span>
   </div>
 
-  <ol class:list={['screens', { wide: flow.platform === 'web' }]}>
+  <ol class:list={['strip', 'screens', { wide: flow.platform === 'web' }]}>
     {
       flow.screens.map((screen, i) => (
         <li id={`screen-${i + 1}`}>
-          <a class="screen" href={withBase(mediaPath(flow, screen.file))}>
+          <a class="stage" href={withBase(mediaPath(flow, screen.file))}>
             <img
               src={withBase(mediaPath(flow, screen.file))}
               width={screen.width}

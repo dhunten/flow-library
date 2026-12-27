@@ -1,6 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { normalizeText } from './paths.ts';
 import type { App, Flow, Platform, Screen } from './types.ts';
 import { validateLibrary } from './validate.ts';
 import { readWebp } from './webp.ts';
@@ -21,7 +20,7 @@ export interface LibraryApp extends App {
   flows: LibraryFlow[];
 }
 
-/** One entry of search-index.json. Paths are relative to the site's base path. */
+/** One entry of flows.json. Paths are relative to the site's base path. */
 export interface IndexEntry {
   url: string;
   title: string;
@@ -30,12 +29,7 @@ export interface IndexEntry {
   flowType: string;
   platform: Platform;
   capturedAt: string;
-  screenCount: number;
-  cover: string;
-  coverWidth: number;
-  coverHeight: number;
-  /** Lowercase text that searches are matched against. */
-  text: string;
+  screens: { src: string; width: number; height: number; alt: string }[];
 }
 
 const newestFirst = (a: LibraryFlow, b: LibraryFlow) =>
@@ -72,36 +66,19 @@ export function loadLibrary(root: string): LibraryApp[] {
 export const flowPath = (flow: LibraryFlow) => `apps/${flow.app.slug}/${flow.id}/`;
 export const mediaPath = (flow: LibraryFlow, file: string) => `media/${flow.app.slug}/${flow.id}/${file}`;
 
-/** Build the search index, newest flow first. */
+/** Build the index the home page filters, newest flow first. */
 export function buildIndex(apps: LibraryApp[]): IndexEntry[] {
   return apps
     .flatMap((app) => app.flows)
     .sort(newestFirst)
-    .map((flow) => {
-      const cover = flow.screens[0]!;
-      return {
-        url: flowPath(flow),
-        title: flow.title,
-        app: flow.app.name,
-        category: flow.app.category,
-        flowType: flow.flowType,
-        platform: flow.platform,
-        capturedAt: flow.capturedAt,
-        screenCount: flow.screens.length,
-        cover: mediaPath(flow, cover.file),
-        coverWidth: cover.width,
-        coverHeight: cover.height,
-        text: normalizeText(
-          [
-            flow.app.name,
-            flow.title,
-            flow.app.category,
-            flow.flowType,
-            flow.platform,
-            ...flow.tags,
-            ...flow.screens.map((screen) => screen.caption),
-          ].join(' '),
-        ),
-      };
-    });
+    .map((flow) => ({
+      url: flowPath(flow),
+      title: flow.title,
+      app: flow.app.name,
+      category: flow.app.category,
+      flowType: flow.flowType,
+      platform: flow.platform,
+      capturedAt: flow.capturedAt,
+      screens: flow.screens.map(({ file, width, height, alt }) => ({ src: mediaPath(flow, file), width, height, alt })),
+    }));
 }

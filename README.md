@@ -18,7 +18,7 @@ npm run dev
 | --- | --- |
 | `npm run add-flow` | Creates a flow from a folder of images |
 | `npm run validate` | Checks everything in `apps/` |
-| `npm run build` | Builds the site and search index into `dist/` |
+| `npm run build` | Builds the site into `dist/` |
 | `npm test` | Runs the tests |
 | `npm run check` | Checks the types |
 | `npm run make-samples` | Recreates the two sample apps |
@@ -71,8 +71,8 @@ These were not specified, so sensible values were chosen:
 - **Conversion:** images are at most 1080 px wide for phones and 1600 px for web. Quality, then size, is lowered until they fit in 200 KB.
 - **Issue uploads:** PNG, JPEG, or WebP uploaded to GitHub, up to 10 MB each.
 - **Zip download:** made in the browser. Storing one zip per flow would double the size of the site.
-- **Search:** every word has to match the app, title, category, flow type, platform, tags, or captions. Filters are kept in the address.
-- **Home page:** shows 24 flows at a time. Without JavaScript only the newest 24 are listed.
+- **Filters:** category, platform, and flow type, kept in the address.
+- **Home page:** shows 12 flows at a time, each as a row of all its screens that scrolls sideways. Without JavaScript only the newest 12 are listed.
 - **Dark mode:** follows the system setting.
 - **Takedowns:** by public issue, with a reply within 7 days as the aim.
 

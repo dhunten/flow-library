@@ -19,8 +19,10 @@ it.each(['/repo', '/'])('builds with base path %s and no broken links', (base) =
     const html = readFileSync(join(out, page), 'utf8');
     for (const [, url = ''] of html.matchAll(/\s(?:href|src|data-index|data-base)="(\/[^"]*)"/g)) {
       expect(url.startsWith(prefix), `${page}: ${url}`).toBe(true);
-      const target = join(out, decodeURI(url.slice(prefix.length)));
-      expect(existsSync(url.endsWith('/') ? join(target, 'index.html') : target), `${page}: ${url}`).toBe(true);
+      const [path = '', anchor] = url.slice(prefix.length).split('#');
+      const target = join(out, decodeURI(path), url.split('#')[0]!.endsWith('/') ? 'index.html' : '');
+      expect(existsSync(target), `${page}: ${url}`).toBe(true);
+      if (anchor) expect(readFileSync(target, 'utf8'), `${page}: ${url}`).toContain(`id="${anchor}"`);
       checked += 1;
     }
   }

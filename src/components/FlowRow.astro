@@ -1,0 +1,41 @@
+---
+// Also rendered once without an entry, inside a <template>, for the filter
+// script to copy and fill in. Keep the data-part names in sync with home.ts.
+import type { IndexEntry } from '../../lib/index-builder.ts';
+import { label, monthLabel, screenCountLabel } from '../../lib/labels.ts';
+import { withBase } from '../site.ts';
+
+interface Props {
+  entry?: IndexEntry;
+  /** Hide the app name where the page already shows it. */
+  hideApp?: boolean;
+}
+const { entry, hideApp = false } = Astro.props;
+const screens = entry?.screens ?? [undefined];
+---
+
+<li class="flow">
+  <ol data-part="screens" class:list={['strip', { wide: entry?.platform === 'web' }]}>
+    {
+      screens.map((screen, i) => (
+        <li>
+          <a class="stage" href={entry && `${withBase(entry.url)}#screen-${i + 1}`}>
+            <img
+              src={screen && withBase(screen.src)}
+              width={screen?.width}
+              height={screen?.height}
+              alt={screen?.alt ?? ''}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+  {!hideApp && <p class="flow-app" data-part="app">{entry?.app}</p>}
+  <h2 class="flow-title"><a data-part="link" href={entry && withBase(entry.url)}>{entry?.title}</a></h2>
+  <p class="flow-meta" data-part="meta">
+    {entry && [label(entry.platform), screenCountLabel(entry.screens.length), monthLabel(entry.capturedAt)].join(', ')}
+  </p>
+</li>
