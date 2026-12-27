@@ -23,7 +23,7 @@ describe('validateLibrary', () => {
     ['app folder name', () => ({ 'apps/My_App/app.json': validApp() }), 'apps/My_App: app folder names'],
     ['flow folder name', () => ({ 'apps/my-app/signup/flow.json': validFlow() }), 'apps/my-app/signup: flow folders must be named'],
     ['month 13', () => ({ 'apps/my-app/a-ios-2026-13/flow.json': validFlow() }), 'flow folders must be named'],
-    ['platform mismatch', () => ({ [`${FLOW}/flow.json`]: { ...validFlow(), platform: 'web' } }), 'the folder name says "ios"'],
+    ['platform mismatch', () => ({ [`${FLOW}/flow.json`]: { ...validFlow(), platform: 'android' } }), 'the folder name says "ios"'],
     ['month mismatch', () => ({ [`${FLOW}/flow.json`]: { ...validFlow(), capturedAt: '2026-02-01' } }), 'the folder name says "2026-01"'],
     ['missing image', () => ({ [`${FLOW}/02-email.webp`]: undefined }), `${FLOW}/02-email.webp: listed in flow.json but the file does not exist`],
     ['orphaned image', async () => ({ [`${FLOW}/03-extra.webp`]: await webp() }), `${FLOW}/03-extra.webp: not listed under "screens"`],
@@ -91,7 +91,7 @@ describe('npm run validate', () => {
     expect(run.status).toBe(1);
     const lines = run.stdout.trim().split('\n');
     expect(lines.every((line) => line.startsWith('::error file='))).toBe(true);
-    expect(run.stdout).toContain('it must be one of: ios, android, web');
+    expect(run.stdout).toContain('it must be one of: ios, android');
     expect(readFileSync(summary, 'utf8').match(/```/g)).toHaveLength(2);
   });
 });

@@ -56,7 +56,7 @@ describe('parseIssue', () => {
     [{ captions: 'Welcome\nEmail | Form' }, 'Caption line 1 ("Welcome") must be written as'],
     [{ rules: '- [x] One\n- [ ] Two' }, 'rules have to be ticked'],
     [{ title: '_No response_' }, '"Flow title" is empty'],
-    [{ title: 'x\n### Platform\nweb' }, '"Platform" appears twice'],
+    [{ title: 'x\n### Platform\nios' }, '"Platform" appears twice'],
   ])('rejects %j', (changes, message) => expect(failure(changes)).toContain(message));
 
   it('rejects an empty issue', () => expect(() => parseIssue('', 'octocat')).toThrow('Use the "Add a flow" form'));

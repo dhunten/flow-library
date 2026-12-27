@@ -63,12 +63,13 @@ These were not specified, so sensible values were chosen:
 
 - **Name:** "Flow Library" is a working name. In GitHub Actions the repository address comes from the repository itself, so forks link to themselves.
 - **Categories and flow types:** fixed lists in `schemas/`. If you change one, change the issue form too. A test compares them.
+- **Platforms:** iOS and Android apps only, no websites.
 - **Dates:** `capturedAt` is a full date, `YYYY-MM-DD`. "Newest" means most recently captured.
 - **Contributor:** a GitHub username, linked to the profile.
 - **Tags:** required but may be empty, up to 10.
 - **Limits:** 99 screens per flow. Units are binary, so 200 KB is 204,800 bytes and 800 MB is 838,860,800 bytes.
 - **Metadata:** XMP is refused as well as EXIF, because it can hold the same personal data.
-- **Conversion:** images are at most 1080 px wide for phones and 1600 px for web. Quality, then size, is lowered until they fit in 200 KB.
+- **Conversion:** images are at most 1080 px wide. Quality, then size, is lowered until they fit in 200 KB.
 - **Issue uploads:** PNG, JPEG, or WebP uploaded to GitHub, up to 10 MB each.
 - **Zip download:** made in the browser. Storing one zip per flow would double the size of the site.
 - **Filters:** category, platform, and flow type, in the header of every page and kept in the address.

@@ -8,30 +8,30 @@ const SCREEN = [{ file: '01-cart.webp', caption: 'Café cart', alt: 'Cart' }];
 const twoApps = async () =>
   library({
     'apps/shop/app.json': { ...validApp(), name: 'A Shop', slug: 'shop', category: 'shopping' },
-    'apps/shop/pay-web-2026-03/flow.json': { ...validFlow(), title: 'Pay', flowType: 'checkout', platform: 'web', capturedAt: '2026-03-01', tags: ['dark-mode'], screens: SCREEN },
-    'apps/shop/pay-web-2026-03/01-cart.webp': await webp(160, 90),
-    'apps/shop/pay-web-2025-12/flow.json': { ...validFlow(), title: 'Pay (old)', flowType: 'checkout', platform: 'web', capturedAt: '2025-12-31', screens: SCREEN },
-    'apps/shop/pay-web-2025-12/01-cart.webp': await webp(),
+    'apps/shop/pay-android-2026-03/flow.json': { ...validFlow(), title: 'Pay', flowType: 'checkout', platform: 'android', capturedAt: '2026-03-01', tags: ['dark-mode'], screens: SCREEN },
+    'apps/shop/pay-android-2026-03/01-cart.webp': await webp(160, 90),
+    'apps/shop/pay-android-2025-12/flow.json': { ...validFlow(), title: 'Pay (old)', flowType: 'checkout', platform: 'android', capturedAt: '2025-12-31', screens: SCREEN },
+    'apps/shop/pay-android-2025-12/01-cart.webp': await webp(),
   });
 
 describe('index builder', () => {
   it('sorts apps by name and flows newest first', async () => {
     const apps = loadLibrary(await twoApps());
     expect(apps.map((app) => app.name)).toEqual(['A Shop', 'My App']);
-    expect(apps[0]!.flows.map((flow) => flow.id)).toEqual(['pay-web-2026-03', 'pay-web-2025-12']);
+    expect(apps[0]!.flows.map((flow) => flow.id)).toEqual(['pay-android-2026-03', 'pay-android-2025-12']);
     expect(buildIndex(apps).map((entry) => entry.title)).toEqual(['Pay', 'Sign up', 'Pay (old)']);
   });
 
   it('builds complete entries with paths relative to the base path', async () => {
     expect(buildIndex(loadLibrary(await twoApps()))[0]).toEqual({
-      url: 'apps/shop/pay-web-2026-03/',
+      url: 'apps/shop/pay-android-2026-03/',
       title: 'Pay',
       app: 'A Shop',
       category: 'shopping',
       flowType: 'checkout',
-      platform: 'web',
+      platform: 'android',
       capturedAt: '2026-03-01',
-      screens: [{ src: 'media/shop/pay-web-2026-03/01-cart.webp', width: 160, height: 90, alt: 'Cart' }],
+      screens: [{ src: 'media/shop/pay-android-2026-03/01-cart.webp', width: 160, height: 90, alt: 'Cart' }],
     });
   });
 

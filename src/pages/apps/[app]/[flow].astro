@@ -37,7 +37,7 @@ const facts = [
     <span id="status" role="status"></span>
   </div>
 
-  <ol class:list={['strip', 'screens', { wide: flow.platform === 'web' }]}>
+  <ol class="strip screens">
     {
       flow.screens.map((screen, i) => (
         <li id={`screen-${i + 1}`}>

@@ -89,7 +89,7 @@ function validateApp(root: string, slug: string, report: Report): void {
 function validateFlow(root: string, dir: string, name: string, report: Report): void {
   const named = FLOW_DIR_RE.exec(name);
   if (!named) {
-    report(dir, 'flow folders must be named <flow>-<platform>-<yyyy-mm>, like "sign-up-ios-2026-01" (platform: ios, android or web)');
+    report(dir, 'flow folders must be named <flow>-<platform>-<yyyy-mm>, like "sign-up-ios-2026-01" (platform: ios or android)');
   }
 
   const entries = list(root, dir);

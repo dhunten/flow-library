@@ -70,7 +70,7 @@ export async function createFlow(root: string, input: NewFlow): Promise<NewFiles
   files.set(`${dir}/flow.json`, toJson(flow));
   for (const [i, image] of input.images.entries()) {
     try {
-      files.set(`${dir}/${flow.screens[i]!.file}`, await toWebp(image.data, flow.platform === 'web' ? 1600 : 1080));
+      files.set(`${dir}/${flow.screens[i]!.file}`, await toWebp(image.data));
     } catch (error) {
       problems.push(`Screenshot ${i + 1}: ${(error as Error).message}`);
     }
@@ -85,6 +85,8 @@ export function writeFiles(root: string, files: NewFiles): void {
     writeFileSync(join(root, path), data);
   }
 }
+
+const MAX_WIDTH = 1080;
 
 const toJson = (value: unknown) => Buffer.from(`${JSON.stringify(value, null, 2)}\n`);
 
@@ -102,13 +104,13 @@ export function isSupportedImage(data: Buffer): boolean {
 }
 
 /** Convert to WebP under the size limit. sharp drops all metadata by default. */
-export async function toWebp(data: Buffer, maxWidth: number): Promise<Buffer> {
+export async function toWebp(data: Buffer): Promise<Buffer> {
   if (!isSupportedImage(data)) throw new Error('not a PNG, JPEG or WebP image');
 
   for (const scale of [1, 0.8, 0.65, 0.5, 0.35]) {
     const { data: pixels, info } = await sharp(data, { limitInputPixels: 50_000_000 })
       .autoOrient()
-      .resize({ width: Math.round(maxWidth * scale), height: 16_000, fit: 'inside', withoutEnlargement: true })
+      .resize({ width: Math.round(MAX_WIDTH * scale), height: 16_000, fit: 'inside', withoutEnlargement: true })
       .toColourspace('srgb')
       .raw()
       .toBuffer({ resolveWithObject: true })

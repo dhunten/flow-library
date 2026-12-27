@@ -20,7 +20,6 @@ function row(entry: IndexEntry): Node {
   const part = <T extends Element>(name: string) => node.querySelector<T>(`[data-part="${name}"]`)!;
 
   const strip = part('strip');
-  strip.classList.toggle('wide', entry.platform === 'web');
   const blank = part('screen');
   strip.replaceChildren(
     strip.firstElementChild!,

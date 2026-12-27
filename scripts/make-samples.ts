@@ -60,13 +60,14 @@ const samples: SampleApp[] = [
       {
         title: 'Guest checkout',
         flowType: 'checkout',
-        platform: 'web',
+        platform: 'android',
+        appVersion: '1.9',
         capturedAt: '2026-11-20',
         tags: ['guest', 'payment'],
         screens: [
-          { caption: 'Cart', alt: 'Cart page listing two items with a Check out as guest button.', parts: [['title', 'Your cart'], ['row', 'Notebook, 12.00'], ['row', 'Pen set, 8.00'], ['button', 'Check out as guest']] },
+          { caption: 'Cart', alt: 'Cart screen listing two items with a Check out as guest button.', parts: [['title', 'Your cart'], ['row', 'Notebook, 12.00'], ['row', 'Pen set, 8.00'], ['button', 'Check out as guest']] },
           { caption: 'Delivery address', alt: 'Address form with name and street fields and a Continue button.', parts: [['title', 'Where should it go?'], ['field', 'Jo Sample'], ['field', '1 Example Street'], ['button', 'Continue']] },
-          { caption: 'Order placed', alt: 'Confirmation page with a check mark and an order number.', parts: [['badge', 'check'], ['title', 'Order placed'], ['text', 'Order 0000. We emailed you a receipt.'], ['button', 'Track order']] },
+          { caption: 'Order placed', alt: 'Confirmation screen with a check mark and an order number.', parts: [['badge', 'check'], ['title', 'Order placed'], ['text', 'Order 0000. We emailed you a receipt.'], ['button', 'Track order']] },
         ],
       },
       {
@@ -88,48 +89,43 @@ const samples: SampleApp[] = [
 
 const escapeXml = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
-function draw(platform: Platform, app: SampleApp, screen: SampleScreen): string {
-  const [width, height] = platform === 'web' ? [1440, 900] : [1080, 2160];
-  const column = platform === 'web' ? 640 : 904;
+function draw(app: SampleApp, screen: SampleScreen): string {
+  const [width, height] = [1080, 2160];
+  const column = 904;
   const x = (width - column) / 2;
   const middle = width / 2;
-  let y = platform === 'web' ? 190 : 300;
+  let y = 300;
   const text = (value: string, tx: number, ty: number, size: number, fill: string, extra = '') =>
     `<text x="${tx}" y="${ty}" font-family="Liberation Sans, Arial, sans-serif" font-size="${size}" fill="${fill}" ${extra}>${escapeXml(value)}</text>`;
-  const scale = platform === 'web' ? 0.62 : 1;
 
   const shapes = screen.parts.map(([kind, label = '']) => {
     const top = y;
-    const s = (n: number) => n * scale;
     switch (kind) {
       case 'title':
-        y += s(110);
-        return text(label, x, top + s(72), s(68), '#17191c', 'font-weight="700"');
+        y += 110;
+        return text(label, x, top + 72, 68, '#17191c', 'font-weight="700"');
       case 'text':
-        y += s(100);
-        return text(label, x, top + s(48), s(40), '#5d646e');
+        y += 100;
+        return text(label, x, top + 48, 40, '#5d646e');
       case 'field':
-        y += s(180);
-        return `<rect x="${x}" y="${top}" width="${column}" height="${s(140)}" rx="${s(24)}" fill="#fff" stroke="#b9bfc8" stroke-width="3"/>${text(label, x + s(40), top + s(86), s(42), '#17191c')}`;
+        y += 180;
+        return `<rect x="${x}" y="${top}" width="${column}" height="140" rx="24" fill="#fff" stroke="#b9bfc8" stroke-width="3"/>${text(label, x + 40, top + 86, 42, '#17191c')}`;
       case 'button':
-        y += s(190);
-        return `<rect x="${x}" y="${top + s(20)}" width="${column}" height="${s(140)}" rx="${s(70)}" fill="${app.color}"/>${text(label, middle, top + s(105), s(44), '#fff', 'text-anchor="middle" font-weight="700"')}`;
+        y += 190;
+        return `<rect x="${x}" y="${top + 20}" width="${column}" height="140" rx="70" fill="${app.color}"/>${text(label, middle, top + 105, 44, '#fff', 'text-anchor="middle" font-weight="700"')}`;
       case 'row':
-        y += s(170);
-        return `<rect x="${x}" y="${top}" width="${s(110)}" height="${s(110)}" rx="${s(24)}" fill="${app.tint}"/>${text(label, x + s(150), top + s(70), s(44), '#17191c')}<rect x="${x}" y="${top + s(138)}" width="${column}" height="2" fill="#dfe2e7"/>`;
+        y += 170;
+        return `<rect x="${x}" y="${top}" width="110" height="110" rx="24" fill="${app.tint}"/>${text(label, x + 150, top + 70, 44, '#17191c')}<rect x="${x}" y="${top + 138}" width="${column}" height="2" fill="#dfe2e7"/>`;
       case 'image':
-        y += s(800);
-        return `<rect x="${x}" y="${top}" width="${column}" height="${s(720)}" rx="${s(48)}" fill="${app.tint}"/><path d="M${middle} ${top + s(600)}V${top + s(300)}M${middle} ${top + s(430)}c${s(-190)} 0 ${s(-210)} ${s(-150)} ${s(-210)} ${s(-210)}c${s(150)} 0 ${s(210)} ${s(80)} ${s(210)} ${s(210)}c0 ${s(-190)} ${s(110)} ${s(-270)} ${s(230)} ${s(-270)}c0 ${s(170)} ${s(-90)} ${s(270)} ${s(-230)} ${s(270)}" fill="none" stroke="${app.color}" stroke-width="${s(22)}" stroke-linejoin="round" stroke-linecap="round"/>`;
+        y += 800;
+        return `<rect x="${x}" y="${top}" width="${column}" height="720" rx="48" fill="${app.tint}"/><path d="M${middle} ${top + 600}V${top + 300}M${middle} ${top + 430}c-190 0 -210 -150 -210 -210c150 0 210 80 210 210c0 -190 110 -270 230 -270c0 170 -90 270 -230 270" fill="none" stroke="${app.color}" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>`;
       case 'badge':
-        y += s(400);
-        return `<circle cx="${middle}" cy="${top + s(170)}" r="${s(150)}" fill="${app.tint}"/><circle cx="${middle}" cy="${top + s(170)}" r="${s(100)}" fill="${app.color}"/>${label === 'check' ? `<path d="M${middle - s(46)} ${top + s(172)}l${s(32)} ${s(32)}l${s(60)} ${s(-64)}" fill="none" stroke="#fff" stroke-width="${s(18)}" stroke-linecap="round" stroke-linejoin="round"/>` : text('?', middle, top + s(208), s(110), '#fff', 'text-anchor="middle" font-weight="700"')}`;
+        y += 400;
+        return `<circle cx="${middle}" cy="${top + 170}" r="150" fill="${app.tint}"/><circle cx="${middle}" cy="${top + 170}" r="100" fill="${app.color}"/>${label === 'check' ? `<path d="M${middle - 46} ${top + 172}l32 32l60 -64" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>` : text('?', middle, top + 208, 110, '#fff', 'text-anchor="middle" font-weight="700"')}`;
     }
   });
 
-  const chrome =
-    platform === 'web'
-      ? `<rect width="${width}" height="96" fill="#fff"/><rect y="95" width="${width}" height="2" fill="#dfe2e7"/>${text(app.name, 64, 60, 32, app.color, 'font-weight="700"')}`
-      : `${text(app.name, x, 170, 38, app.color, 'font-weight="700"')}<rect x="${middle - 170}" y="${height - 44}" width="340" height="12" rx="6" fill="#17191c"/>`;
+  const chrome = `${text(app.name, x, 170, 38, app.color, 'font-weight="700"')}<rect x="${middle - 170}" y="${height - 44}" width="340" height="12" rx="6" fill="#17191c"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#fafbfc"/>${chrome}${shapes.join('')}</svg>`;
 }
 
@@ -140,7 +136,7 @@ for (const app of samples) {
       screens.map(async (screen) => ({
         caption: screen.caption,
         alt: screen.alt,
-        data: await sharp(Buffer.from(draw(flow.platform, app, screen))).png().toBuffer(),
+        data: await sharp(Buffer.from(draw(app, screen))).png().toBuffer(),
       })),
     );
     writeFiles(process.cwd(), await createFlow(process.cwd(), { app, flow: { ...flow, contributor: 'octocat' }, images }));

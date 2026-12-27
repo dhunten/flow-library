@@ -15,7 +15,7 @@ const screens = entry?.screens ?? [undefined];
 ---
 
 <li>
-  <ul data-part="strip" class:list={['strip', { wide: entry?.platform === 'web' }]}>
+  <ul data-part="strip" class="strip">
     <li class="info">
       {!hideApp && <p data-part="app">{entry?.app}</p>}
       <h2><a data-part="link" href={entry && withBase(entry.url)}>{entry?.title}</a></h2>

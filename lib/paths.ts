@@ -5,7 +5,7 @@ export const MAX_SCREENS = 99;
 
 const SLUG = '[a-z0-9]+(?:-[a-z0-9]+)*';
 export const SLUG_RE = new RegExp(`^${SLUG}$`);
-export const FLOW_DIR_RE = new RegExp(`^(${SLUG})-(ios|android|web)-(\\d{4}-(?:0[1-9]|1[0-2]))$`);
+export const FLOW_DIR_RE = new RegExp(`^(${SLUG})-(ios|android)-(\\d{4}-(?:0[1-9]|1[0-2]))$`);
 export const SCREEN_FILE_RE = new RegExp(`^(0[1-9]|[1-9]\\d)-${SLUG}\\.webp$`);
 
 /** Turn free text into a folder-safe name. Returns '' when nothing usable is left. */

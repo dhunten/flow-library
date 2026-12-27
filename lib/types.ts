@@ -1,4 +1,4 @@
-export type Platform = 'ios' | 'android' | 'web';
+export type Platform = 'ios' | 'android';
 
 /** Contents of app.json. The rules live in schemas/app.schema.json. */
 export interface App {

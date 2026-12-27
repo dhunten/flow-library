@@ -33,7 +33,7 @@ describe('flow schema', () => {
   });
 
   it.each([
-    [{ platform: 'windows' }, '"platform" is "windows"; it must be one of: ios, android, web'],
+    [{ platform: 'web' }, '"platform" is "web"; it must be one of: ios, android'],
     [{ flowType: 'x' }, '"flowType" is "x"; it must be one of'],
     [{ capturedAt: '2026-02-30' }, 'expected a real date written YYYY-MM-DD'],
     [{ contributor: '@octocat' }, 'expected a GitHub username without the @'],

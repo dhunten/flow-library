@@ -27,7 +27,7 @@
         "other"
       ]
     },
-    "platform": { "enum": ["ios", "android", "web"] },
+    "platform": { "enum": ["ios", "android"] },
     "appVersion": { "$ref": "#/$defs/text", "type": "string", "maxLength": 30 },
     "capturedAt": {
       "description": "a real date written YYYY-MM-DD",

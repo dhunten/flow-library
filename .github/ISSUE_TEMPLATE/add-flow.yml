@@ -1,5 +1,5 @@
 name: Add a flow
-description: Share screenshots of an app flow. No coding needed.
+description: Share screenshots of an iOS or Android app flow. No coding needed.
 title: "Add flow: "
 labels: [flow-submission]
 body:
@@ -85,7 +85,6 @@ body:
       options:
         - ios
         - android
-        - web
     validations:
       required: true
   - type: input

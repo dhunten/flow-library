@@ -1,7 +1,8 @@
 {
   "title": "Guest checkout",
   "flowType": "checkout",
-  "platform": "web",
+  "platform": "android",
+  "appVersion": "1.9",
   "capturedAt": "2026-11-20",
   "tags": [
     "guest",
@@ -12,7 +13,7 @@
     {
       "file": "01-cart.webp",
       "caption": "Cart",
-      "alt": "Cart page listing two items with a Check out as guest button."
+      "alt": "Cart screen listing two items with a Check out as guest button."
     },
     {
       "file": "02-delivery-address.webp",
@@ -22,7 +23,7 @@
     {
       "file": "03-order-placed.webp",
       "caption": "Order placed",
-      "alt": "Confirmation page with a check mark and an order number."
+      "alt": "Confirmation screen with a check mark and an order number."
     }
   ]
 }

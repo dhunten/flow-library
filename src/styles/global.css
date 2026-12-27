@@ -299,16 +299,6 @@ main {
   max-width: none;
 }
 
-.strip.wide .stage {
-  padding: 20px;
-}
-
-.strip.wide img {
-  height: auto;
-  max-width: 76vw;
-  max-height: var(--screen-height);
-}
-
 .info {
   position: relative;
   display: flex;

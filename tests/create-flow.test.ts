@@ -43,8 +43,8 @@ describe('createFlow', () => {
 
 describe('toWebp', () => {
   it('strips metadata and fits large images into the limit', async () => {
-    expect(readWebp(await toWebp(await jpegWithExif(), 1080)).metadata).toEqual([]);
-    const output = await toWebp(await noise(1500, 1500), 1080);
+    expect(readWebp(await toWebp(await jpegWithExif())).metadata).toEqual([]);
+    const output = await toWebp(await noise(1500, 1500));
     expect(output.length).toBeLessThanOrEqual(200 * 1024);
     expect(readWebp(output).width).toBeLessThanOrEqual(1080);
   });
@@ -63,9 +63,9 @@ describe('npm run add-flow', () => {
     const root = await library();
     mkdirSync(join(root, 'shots'));
     for (const name of ['10-done.png', '2-enter_email.png', '1.png']) writeFileSync(join(root, 'shots', name), await png());
-    const result = run(root, ['--images', 'shots', '--app', 'My App', '--title', 'Log in', '--type', 'login', '--platform', 'web', '--date', '2026-05-01', '--contributor', '@octocat', '--tags', 'Dark mode, sso']);
+    const result = run(root, ['--images', 'shots', '--app', 'My App', '--title', 'Log in', '--type', 'login', '--platform', 'android', '--date', '2026-05-01', '--contributor', '@octocat', '--tags', 'Dark mode, sso']);
     expect(result.stderr).toBe('');
-    const flow = JSON.parse(readFileSync(join(root, 'apps/my-app/log-in-web-2026-05/flow.json'), 'utf8'));
+    const flow = JSON.parse(readFileSync(join(root, 'apps/my-app/log-in-android-2026-05/flow.json'), 'utf8'));
     expect(flow.screens.map((s: { file: string }) => s.file)).toEqual(['01-screen.webp', '02-enter-email.webp', '03-done.webp']);
     expect(flow.tags).toEqual(['dark-mode', 'sso']);
     // The only thing left to do is to replace the TODO descriptions.

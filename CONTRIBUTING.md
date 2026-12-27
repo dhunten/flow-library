@@ -2,6 +2,7 @@
 
 ## Rules for screenshots
 
+- **iOS and Android apps only.** Websites are not accepted.
 - **Use a dummy account.** Do not capture your own.
 - **No personal data.** Check names, emails, phone numbers, addresses, photos, notifications, and messages, including other people's.
 - **No confidential or beta screens.** Only show what any user of the released app can see.
