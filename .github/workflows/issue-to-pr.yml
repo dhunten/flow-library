@@ -1,0 +1,62 @@
+name: Issue to PR
+
+# Only people with triage access or higher can add labels.
+on:
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+concurrency:
+  group: issue-to-pr-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  # Handles the untrusted issue text and images, so it can only read.
+  # The script gets the issue from the event file. Never put issue fields in "run".
+  convert:
+    if: github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'flow-submission')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts
+      - name: Convert the submission
+        run: node scripts/convert-issue.ts "$RUNNER_TEMP/submission"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: submission
+          path: ${{ runner.temp }}/submission
+          if-no-files-found: error
+          retention-days: 1
+
+  # Has write access, so it runs only code from the default branch, installs no
+  # packages, and re-checks every file name it receives.
+  publish:
+    needs: convert
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: submission
+          path: ${{ runner.temp }}/submission
+      - name: Open a pull request or report problems
+        run: node scripts/publish-submission.ts "$RUNNER_TEMP/submission"
+        env:
+          GH_TOKEN: ${{ github.token }}

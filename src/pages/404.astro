@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../site.ts';
+---
+
+<Base title="Page not found">
+  <h1>Page not found</h1>
+  <p>The flow may have been renamed or removed. <a href={withBase()}>Browse all flows</a></p>
+</Base>

@@ -1,0 +1,29 @@
+{
+  "title": "Search for a plant",
+  "flowType": "search",
+  "platform": "android",
+  "appVersion": "3.1.4",
+  "capturedAt": "2026-08-02",
+  "tags": [
+    "empty-state",
+    "suggestions"
+  ],
+  "contributor": "octocat",
+  "screens": [
+    {
+      "file": "01-search-with-suggestions.webp",
+      "caption": "Search with suggestions",
+      "alt": "Search field above a list of three suggested plants."
+    },
+    {
+      "file": "02-no-results.webp",
+      "caption": "No results",
+      "alt": "Search for \"zzz\" with a question mark, a message that nothing was found, and a Clear search button."
+    },
+    {
+      "file": "03-plant-details.webp",
+      "caption": "Plant details",
+      "alt": "Plant page for Basil with a picture, care notes and an Add to my plants button."
+    }
+  ]
+}

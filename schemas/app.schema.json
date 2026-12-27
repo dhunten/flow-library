@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "App",
+  "description": "apps/<app-slug>/app.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "slug", "category", "website"],
+  "properties": {
+    "name": {
+      "description": "plain text on one line, no leading or trailing spaces",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^[^\\s\\p{Cc}\\u202a-\\u202e\\u2066-\\u2069](?:[^\\p{Cc}\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]*[^\\s\\p{Cc}\\u202a-\\u202e\\u2066-\\u2069])?$"
+    },
+    "slug": {
+      "description": "lowercase letters, numbers and single hyphens, matching the folder name",
+      "type": "string",
+      "maxLength": 60,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "category": {
+      "enum": [
+        "business",
+        "developer-tools",
+        "education",
+        "entertainment",
+        "finance",
+        "food-drink",
+        "health-fitness",
+        "lifestyle",
+        "messaging",
+        "music",
+        "news",
+        "photo-video",
+        "productivity",
+        "shopping",
+        "social",
+        "travel",
+        "utilities",
+        "other"
+      ]
+    },
+    "website": {
+      "description": "a full address starting with https://",
+      "type": "string",
+      "maxLength": 200,
+      "format": "uri",
+      "pattern": "^https://[^\\s/@]+(?:/\\S*)?$"
+    }
+  }
+}

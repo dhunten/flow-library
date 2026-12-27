@@ -1,0 +1,137 @@
+name: Add a flow
+description: Share screenshots of an app flow. No coding needed.
+title: "Add flow: "
+labels: [flow-submission]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A maintainer looks at every submission. Once it is approved, the images are converted and a pull request is opened for you.
+
+        Issues are public. **Check your screenshots for personal data before you upload them.** Your GitHub username is shown on the flow page.
+  - type: input
+    id: app-name
+    attributes:
+      label: App name
+      description: If the app is already in the library, use the same name.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: App category
+      options:
+        - business
+        - developer-tools
+        - education
+        - entertainment
+        - finance
+        - food-drink
+        - health-fitness
+        - lifestyle
+        - messaging
+        - music
+        - news
+        - photo-video
+        - productivity
+        - shopping
+        - social
+        - travel
+        - utilities
+        - other
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: App website
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Flow title
+      placeholder: Sign up with email
+    validations:
+      required: true
+  - type: dropdown
+    id: flow-type
+    attributes:
+      label: Flow type
+      options:
+        - onboarding
+        - sign-up
+        - login
+        - password-reset
+        - search
+        - browse
+        - checkout
+        - subscription
+        - booking
+        - create-content
+        - messaging
+        - profile
+        - settings
+        - notifications
+        - account-deletion
+        - other
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - ios
+        - android
+        - web
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Optional.
+  - type: input
+    id: captured-at
+    attributes:
+      label: Date captured
+      description: Year, month and day.
+      placeholder: "2026-01-31"
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Optional. Up to 10, separated by commas.
+      placeholder: email, error state
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag the images into this box in the order they appear, and wait for the uploads to finish. PNG, JPEG or WebP, up to 10 MB each.
+    validations:
+      required: true
+  - type: textarea
+    id: captions
+    attributes:
+      label: Captions and descriptions
+      description: "One line per screenshot, in the same order, written as: caption | description of the image for people who cannot see it"
+      placeholder: |
+        Welcome | Welcome screen with a Create account button
+        Enter email | Form with one email field and a Continue button
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Contributor rules
+      options:
+        - label: I used a dummy account, and the screenshots show no personal data.
+          required: true
+        - label: The screenshots show no confidential, beta or unreleased screens.
+          required: true
+        - label: I took these screenshots myself.
+          required: true

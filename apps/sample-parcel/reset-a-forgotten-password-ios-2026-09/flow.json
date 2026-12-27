@@ -1,0 +1,29 @@
+{
+  "title": "Reset a forgotten password",
+  "flowType": "password-reset",
+  "platform": "ios",
+  "appVersion": "1.9",
+  "capturedAt": "2026-09-05",
+  "tags": [
+    "email",
+    "error-state"
+  ],
+  "contributor": "octocat",
+  "screens": [
+    {
+      "file": "01-wrong-password.webp",
+      "caption": "Wrong password",
+      "alt": "Login form with an error message and a Forgot password link."
+    },
+    {
+      "file": "02-request-a-reset-link.webp",
+      "caption": "Request a reset link",
+      "alt": "Form with an email field and a Send link button."
+    },
+    {
+      "file": "03-choose-a-new-password.webp",
+      "caption": "Choose a new password",
+      "alt": "Form with a field for the new password and a Save button."
+    }
+  ]
+}

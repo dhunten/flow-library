@@ -1,0 +1,34 @@
+{
+  "title": "Sign up with email",
+  "flowType": "sign-up",
+  "platform": "ios",
+  "appVersion": "3.2.0",
+  "capturedAt": "2026-10-14",
+  "tags": [
+    "email",
+    "verification-code"
+  ],
+  "contributor": "octocat",
+  "screens": [
+    {
+      "file": "01-welcome.webp",
+      "caption": "Welcome",
+      "alt": "Welcome screen with an illustration, the line \"Keep every plant alive\" and a Create account button."
+    },
+    {
+      "file": "02-enter-email.webp",
+      "caption": "Enter email",
+      "alt": "Form with one email field and a Continue button."
+    },
+    {
+      "file": "03-enter-the-code.webp",
+      "caption": "Enter the code",
+      "alt": "Form asking for a six-digit code, with a Resend option under the field."
+    },
+    {
+      "file": "04-account-ready.webp",
+      "caption": "Account ready",
+      "alt": "Confirmation screen with a check mark and an Add your first plant button."
+    }
+  ]
+}

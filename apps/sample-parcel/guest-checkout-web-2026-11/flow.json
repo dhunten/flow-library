@@ -1,0 +1,28 @@
+{
+  "title": "Guest checkout",
+  "flowType": "checkout",
+  "platform": "web",
+  "capturedAt": "2026-11-20",
+  "tags": [
+    "guest",
+    "payment"
+  ],
+  "contributor": "octocat",
+  "screens": [
+    {
+      "file": "01-cart.webp",
+      "caption": "Cart",
+      "alt": "Cart page listing two items with a Check out as guest button."
+    },
+    {
+      "file": "02-delivery-address.webp",
+      "caption": "Delivery address",
+      "alt": "Address form with name and street fields and a Continue button."
+    },
+    {
+      "file": "03-order-placed.webp",
+      "caption": "Order placed",
+      "alt": "Confirmation page with a check mark and an order number."
+    }
+  ]
+}

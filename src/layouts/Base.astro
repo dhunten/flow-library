@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+import { project, withBase } from '../site.ts';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = project.description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title ? `${title} | ${project.name}` : project.name}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="site-name" href={withBase()}>{project.name}</a>
+      <a href={`${project.repo}/blob/HEAD/CONTRIBUTING.md`}>Add a flow</a>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <p>Screenshots belong to their respective owners and are shown for reference.</p>
+      <p>
+        <a href={`${project.repo}/blob/HEAD/TAKEDOWN.md`}>Request a takedown</a>
+        <a href={project.repo}>Source on GitHub</a>
+      </p>
+    </footer>
+  </body>
+</html>

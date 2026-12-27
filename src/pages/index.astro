@@ -1,0 +1,51 @@
+---
+import { buildIndex } from '../../lib/index-builder.ts';
+import { label } from '../../lib/labels.ts';
+import { PAGE_SIZE } from '../scripts/filter.ts';
+import FlowCard from '../components/FlowCard.astro';
+import Base from '../layouts/Base.astro';
+import { apps, project, withBase } from '../site.ts';
+
+const entries = buildIndex(apps);
+const used = (key: 'category' | 'platform' | 'flowType') => [...new Set(entries.map((entry) => entry[key]))].sort();
+const filters = [
+  { name: 'category', label: 'Category', all: 'All categories', values: used('category') },
+  { name: 'platform', label: 'Platform', all: 'All platforms', values: used('platform') },
+  { name: 'type', label: 'Flow type', all: 'All flow types', values: used('flowType') },
+];
+const count = `${entries.length} flow${entries.length === 1 ? '' : 's'}`;
+---
+
+<Base>
+  <h1>{project.description}</h1>
+  <form id="search" class="filters" role="search" data-index={withBase('search-index.json')} data-base={withBase()}>
+    <div class="field field-search">
+      <label for="q">Search apps, flows and screens</label>
+      <input id="q" name="q" type="search" autocomplete="off" />
+    </div>
+    {
+      filters.map((filter) => (
+        <div class="field">
+          <label for={filter.name}>{filter.label}</label>
+          <select id={filter.name} name={filter.name}>
+            <option value="">{filter.all}</option>
+            {filter.values.map((value) => (
+              <option value={value}>{label(value)}</option>
+            ))}
+          </select>
+        </div>
+      ))
+    }
+  </form>
+  <noscript><p>Search and filters need JavaScript. The newest flows are listed below.</p></noscript>
+  <p id="count" class="count" role="status">{count}</p>
+  <ul id="results" class="grid">
+    {entries.slice(0, PAGE_SIZE).map((entry) => <FlowCard entry={entry} />)}
+  </ul>
+  <button id="more" type="button" hidden>Show more</button>
+  <template id="card"><FlowCard /></template>
+</Base>
+
+<script>
+  import '../scripts/home.ts';
+</script>

@@ -1,0 +1,80 @@
+---
+import { type LibraryFlow, mediaPath } from '../../../../lib/index-builder.ts';
+import { label, monthLabel, screenCountLabel } from '../../../../lib/labels.ts';
+import Base from '../../../layouts/Base.astro';
+import { apps, withBase } from '../../../site.ts';
+
+export const getStaticPaths = () =>
+  apps.flatMap((app) => app.flows.map((flow) => ({ params: { app: app.slug, flow: flow.id }, props: { flow } })));
+
+interface Props {
+  flow: LibraryFlow;
+}
+const { flow } = Astro.props;
+const facts = [
+  label(flow.flowType),
+  flow.appVersion ? `${label(flow.platform)}, version ${flow.appVersion}` : label(flow.platform),
+  monthLabel(flow.capturedAt),
+  screenCountLabel(flow.screens.length),
+];
+---
+
+<Base title={`${flow.title}, ${flow.app.name}`} description={`${flow.title} in ${flow.app.name} on ${label(flow.platform)}, screen by screen.`}>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href={withBase()}>All flows</a>
+    <a href={withBase(`apps/${flow.app.slug}/`)}>{flow.app.name}</a>
+  </nav>
+  <h1>{flow.title}</h1>
+  <ul class="meta">
+    {facts.map((fact) => <li>{fact}</li>)}
+    <li>Added by <a href={`https://github.com/${flow.contributor}`} rel="noopener nofollow ugc">{flow.contributor}</a></li>
+  </ul>
+  {flow.tags.length > 0 && <ul class="tags" aria-label="Tags">{flow.tags.map((tag) => <li>{tag}</li>)}</ul>}
+
+  <div id="actions" class="actions" hidden>
+    <button id="copy" type="button">Copy link</button>
+    <button id="download" type="button" data-name={`${flow.app.slug}-${flow.id}`}>Download as zip</button>
+    <span id="status" role="status"></span>
+  </div>
+
+  <ol class:list={['screens', { wide: flow.platform === 'web' }]}>
+    {
+      flow.screens.map((screen, i) => (
+        <li id={`screen-${i + 1}`}>
+          <a class="screen" href={withBase(mediaPath(flow, screen.file))}>
+            <img
+              src={withBase(mediaPath(flow, screen.file))}
+              width={screen.width}
+              height={screen.height}
+              alt={screen.alt}
+              loading={i < 2 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </a>
+          <p>
+            <span class="number">{i + 1}</span>
+            <span data-part="caption">{screen.caption}</span>
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <dialog id="viewer" class="viewer" aria-label="Screen viewer">
+    <div class="viewer-bar">
+      <p id="viewer-count"></p>
+      <a id="viewer-original">Open image</a>
+      <button id="viewer-close" type="button">Close</button>
+    </div>
+    <img id="viewer-image" alt="" />
+    <p id="viewer-caption" class="viewer-caption" role="status"></p>
+    <div class="viewer-bar viewer-nav">
+      <button id="viewer-previous" type="button">Previous</button>
+      <button id="viewer-next" type="button" autofocus>Next</button>
+    </div>
+  </dialog>
+</Base>
+
+<script>
+  import '../../../scripts/flow.ts';
+</script>

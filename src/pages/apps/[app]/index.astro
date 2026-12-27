@@ -1,0 +1,26 @@
+---
+import { buildIndex, type LibraryApp } from '../../../../lib/index-builder.ts';
+import { label } from '../../../../lib/labels.ts';
+import FlowCard from '../../../components/FlowCard.astro';
+import Base from '../../../layouts/Base.astro';
+import { apps, withBase } from '../../../site.ts';
+
+export const getStaticPaths = () => apps.map((app) => ({ params: { app: app.slug }, props: { app } }));
+
+interface Props {
+  app: LibraryApp;
+}
+const { app } = Astro.props;
+---
+
+<Base title={app.name} description={`Screenshots and user flows from ${app.name}.`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={withBase()}>All flows</a></nav>
+  <h1>{app.name}</h1>
+  <p class="meta">
+    {label(app.category)}
+    <a href={app.website} rel="noopener nofollow ugc">{new URL(app.website).host}</a>
+  </p>
+  <ul class="grid">
+    {buildIndex([app]).map((entry) => <FlowCard entry={entry} hideApp />)}
+  </ul>
+</Base>

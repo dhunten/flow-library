@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flow",
+  "description": "apps/<app-slug>/<flow>-<platform>-<yyyy-mm>/flow.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "flowType", "platform", "capturedAt", "contributor", "tags", "screens"],
+  "properties": {
+    "title": { "$ref": "#/$defs/text", "type": "string", "maxLength": 80 },
+    "flowType": {
+      "enum": [
+        "onboarding",
+        "sign-up",
+        "login",
+        "password-reset",
+        "search",
+        "browse",
+        "checkout",
+        "subscription",
+        "booking",
+        "create-content",
+        "messaging",
+        "profile",
+        "settings",
+        "notifications",
+        "account-deletion",
+        "other"
+      ]
+    },
+    "platform": { "enum": ["ios", "android", "web"] },
+    "appVersion": { "$ref": "#/$defs/text", "type": "string", "maxLength": 30 },
+    "capturedAt": {
+      "description": "a real date written YYYY-MM-DD",
+      "type": "string",
+      "format": "date"
+    },
+    "contributor": {
+      "description": "a GitHub username without the @",
+      "type": "string",
+      "maxLength": 39,
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9_-]*[A-Za-z0-9])?$"
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "description": "lowercase letters, numbers and single hyphens",
+        "type": "string",
+        "maxLength": 30,
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
+    },
+    "screens": {
+      "description": "screens in the order a user sees them",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 99,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "caption", "alt"],
+        "properties": {
+          "file": {
+            "description": "a two-digit number, a hyphen, a lowercase name and .webp, like 01-welcome.webp",
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^(?:0[1-9]|[1-9][0-9])-[a-z0-9]+(?:-[a-z0-9]+)*\\.webp$"
+          },
+          "caption": { "$ref": "#/$defs/text", "type": "string", "maxLength": 140 },
+          "alt": { "$ref": "#/$defs/text", "type": "string", "maxLength": 300 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "description": "plain text on one line, no leading or trailing spaces",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\s\\p{Cc}\\u202a-\\u202e\\u2066-\\u2069](?:[^\\p{Cc}\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]*[^\\s\\p{Cc}\\u202a-\\u202e\\u2066-\\u2069])?$"
+    }
+  }
+}
